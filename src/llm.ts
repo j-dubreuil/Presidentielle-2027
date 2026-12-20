@@ -15,6 +15,48 @@ Règles :
 - Une citation n'est valable que si elle est recopiée mot pour mot du texte fourni ; sinon laisse le champ vide.
 - En cas de doute, considère l'élément comme non pertinent.`;
 
+// ---------------------------------------------------------------------------
+// Accents : Llama en oublie souvent. On lui fait réécrire la phrase, puis on ne reprend
+// QUE les accents, mot par mot, sur les mots qui n'en avaient aucun. Le reste du texte
+// (mots, ponctuation, majuscules) ne peut pas changer.
+// ---------------------------------------------------------------------------
+const base = (ch: string) => ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+
+export function mergeAccents(original: string, rewritten: string): string {
+  const cands = new Map<string, string | null>(); // null : forme ambiguë (« a » et « à »), on n'y touche pas
+  for (const w of rewritten.match(WORD) ?? []) {
+    const key = [...w].map(base).join("");
+    const form = /[^\x00-\x7F]/.test(w) ? w.toLowerCase() : key;
+    const prev = cands.get(key);
+    if (prev === undefined) cands.set(key, form);
+    else if (prev !== null && prev !== form) cands.set(key, null);
+  }
+  return original.replace(WORD, (w) => {
+    if (/[^\x00-\x7F]/.test(w)) return w; // déjà accentué : on n'y touche pas
+    const r = cands.get(w.toLowerCase());
+    if (!r || r === w.toLowerCase() || r.length !== w.length) return w;
+    return [...w].map((c, i) => (c === c.toUpperCase() ? r[i].toUpperCase() : r[i].toLowerCase())).join("");
+  });
+}
+
+export async function fixAccents(env: Env, text: string): Promise<string> {
+  const words = text.match(WORD) ?? [];
+  if (!words.some((w) => !/[^\x00-\x7F]/.test(w) && w.length > 2)) return text;
+  try {
+    const out = await runJson(
+      env,
+      "Tu es un correcteur orthographique français. Rétablis uniquement les accents et cédilles manquants. Ne change aucun autre caractère.",
+      text,
+      { type: "object", properties: { texte: { type: "string" } }, required: ["texte"] },
+      200,
+    );
+    return mergeAccents(text, String(out?.texte ?? ""));
+  } catch {
+    return text;
+  }
+}
+
 const today = () => new Date().toISOString().slice(0, 10);
 
 export async function budgetLeft(env: Env): Promise<number> {
@@ -106,8 +148,9 @@ export async function processArticle(env: Env, a: Article): Promise<number> {
       300,
     );
     const theme = str(e?.theme, 40);
-    const resume = str(e?.resume, 400);
+    let resume = str(e?.resume, 400);
     if (e?.pertinent !== true || !THEME_IDS.includes(theme as any) || resume.length < 15) continue;
+    resume = await fixAccents(env, resume);
     const quote = str(e.citation, 500).replace(/^[\s"«“'»”]+|[\s"«“'»”]+$/g, "");
     const kind = ["programme", "declaration", "entretien"].includes(str(e.type, 20)) ? str(e.type, 20) : "declaration";
     stmts.push(
