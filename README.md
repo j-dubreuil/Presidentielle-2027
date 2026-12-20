@@ -50,6 +50,16 @@ npx wrangler d1 execute presidentielle-2027 --remote --command \
   "INSERT INTO candidates (id, name, party, status, aliases) VALUES ('prenom-nom','Prénom Nom','Parti','declare','nom')"
 ```
 
+## Déploiement automatique
+
+Chaque push sur `main` déclenche un déploiement par l'intégration Git de Cloudflare (Workers Builds). La commande lancée est :
+
+```
+npx wrangler d1 migrations apply presidentielle-2027 --remote && npx wrangler deploy       # déploiement manuel, normalement inutile
+```
+
+Les nouveaux fichiers de `migrations/` sont donc appliqués à la base avant la mise en ligne. Un push qui ne modifie que des fichiers `.md` ne déclenche pas de déploiement. Le journal des builds se trouve dans le tableau de bord Cloudflare : Workers & Pages › presidentielle-2027 › Deployments.
+
 ## Développement
 
 ```bash
