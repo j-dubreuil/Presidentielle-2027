@@ -55,7 +55,7 @@ npx wrangler d1 execute presidentielle-2027 --remote --command \
 Chaque push sur `main` déclenche un déploiement par l'intégration Git de Cloudflare (Workers Builds). La commande lancée est :
 
 ```
-npx wrangler d1 migrations apply presidentielle-2027 --remote && npx wrangler deploy       # déploiement manuel, normalement inutile
+npx wrangler d1 migrations apply presidentielle-2027 --remote && npx wrangler deploy
 ```
 
 Les nouveaux fichiers de `migrations/` sont donc appliqués à la base avant la mise en ligne. Un push qui ne modifie que des fichiers `.md` ne déclenche pas de déploiement. Le journal des builds se trouve dans le tableau de bord Cloudflare : Workers & Pages › presidentielle-2027 › Deployments.
@@ -66,5 +66,5 @@ Les nouveaux fichiers de `migrations/` sont donc appliqués à la base avant la 
 npm install
 npx wrangler d1 migrations apply presidentielle-2027 --local
 npx wrangler dev          # http://localhost:8787
-npx wrangler deploy
+npx wrangler deploy       # déploiement manuel, normalement inutile
 ```
