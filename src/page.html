@@ -3,49 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2540">
 <title>Présidentielle 2027 · Comparateur des programmes</title>
 <meta name="description" content="Comparez les propositions et déclarations des candidats à l'élection présidentielle 2027, thème par thème, avec leurs sources. Mise à jour quotidienne.">
 <style>
+  /* Famille « bleu nuit » des outils de J. Dubreuil (comme les outils de gestion). */
   :root {
-    --paper: #f7f5f0;
+    color-scheme: light dark;
+    --paper: #f3f6fa;
     --card: #ffffff;
-    --ink: #1c1d21;
-    --muted: #5d6270;
-    --line: #dedad0;
-    --accent: #23408e;
-    --accent-soft: #e6ebf7;
+    --ink: #0a2540;
+    --muted: #4a5d73;
+    --line: #d3dde9;
+    --accent: #1d6fd1;
+    --accent-ink: #1e4e8c;
+    --on-accent: #ffffff;
+    --accent-soft: #e6f2fb;
     --warn-bg: #fff6e0;
     --warn-line: #e9cf86;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #15161a; --card: #1e2026; --ink: #ecebe6; --muted: #a2a6b2; --line: #33363f;
-      --accent: #9db4f0; --accent-soft: #252c44; --warn-bg: #2d2717; --warn-line: #6b5a2a;
+      --paper: #071a2e; --card: #0d2a45; --ink: #e6eef7; --muted: #9fb3c8; --line: #1f3d5c;
+      --accent: #8fd3ff; --accent-ink: #8fd3ff; --on-accent: #0a2540; --accent-soft: #0f3352; --warn-bg: #2d2717; --warn-line: #6b5a2a;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
   a { color: var(--accent); }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-  header { border-bottom: 1px solid var(--line); padding: 28px 0 0; }
-  .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 6px 0 8px; }
-  .sub { color: var(--muted); margin: 0 0 18px; max-width: 70ch; }
+  header { background: #0a2540; color: #fff; border-bottom: 4px solid #8fd3ff; padding: 24px 0 0; }
+  .famille { display: inline-block; margin-bottom: 6px; color: #8fd3ff; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .famille:hover { text-decoration: underline; }
+  .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #cfe6f7; }
+  h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 6px 0 8px; }
+  .sub { color: #cfe6f7; margin: 0 0 18px; max-width: 70ch; }
   nav { display: flex; gap: 4px; flex-wrap: wrap; }
-  nav a { padding: 10px 14px; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; font-weight: 500; }
-  nav a.on { color: var(--ink); border-color: var(--accent); }
+  nav a { padding: 10px 14px; text-decoration: none; color: #cfe6f7; border-bottom: 3px solid transparent; font-weight: 500; }
+  nav a:hover { color: #fff; }
+  nav a.on { color: #fff; border-color: #8fd3ff; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  header :focus-visible { outline-color: #8fd3ff; }
   .notice { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin: 18px 0; }
   main { padding: 8px 0 60px; }
-  h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 24px 0 12px; }
+  h2 { font-family: var(--sans); font-weight: 700; color: var(--accent-ink); font-size: 24px; margin: 24px 0 12px; }
   .muted { color: var(--muted); }
   .small { font-size: 13px; }
 
   /* Sélection des candidats */
   .picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
   .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .chip[aria-pressed="true"] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
   .chip .st { font-size: 11px; opacity: .75; margin-left: 4px; }
   .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
   select, input[type=search] { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
@@ -54,7 +63,7 @@
   .grid-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
   table.cmp { border-collapse: collapse; width: 100%; min-width: 720px; table-layout: fixed; }
   table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 14px; vertical-align: top; text-align: left; }
-  table.cmp thead th { position: sticky; top: 0; background: var(--card); font-family: var(--serif); font-size: 18px; z-index: 1; }
+  table.cmp thead th { position: sticky; top: 0; background: var(--card); font-family: var(--sans); font-size: 18px; z-index: 1; }
   table.cmp thead th .party { display: block; font: 13px var(--sans); color: var(--muted); }
   table.cmp th.theme { width: 170px; font-size: 14px; color: var(--muted); font-weight: 600; background: var(--paper); }
   table.cmp td + td, table.cmp th + th { border-left: 1px solid var(--line); }
@@ -63,7 +72,7 @@
   details.src { font-size: 13px; }
   details.src summary { cursor: pointer; color: var(--accent); }
   .stmt { border-left: 3px solid var(--accent-soft); padding: 4px 0 4px 10px; margin: 8px 0; }
-  .stmt q { display: block; font-family: var(--serif); font-style: italic; margin-top: 4px; }
+  .stmt q { display: block; font-family: var(--sans); font-style: italic; margin-top: 4px; }
   .stmt .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
   .stmt button.flag { border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
 
@@ -71,7 +80,7 @@
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: inherit; display: block; }
   .card:hover { border-color: var(--accent); }
-  .card h3 { font-family: var(--serif); margin: 0 0 2px; font-size: 19px; font-weight: 600; }
+  .card h3 { font-family: var(--sans); margin: 0 0 2px; font-size: 19px; font-weight: 600; }
   .badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--muted); }
   .badge.declare, .badge.officiel { border-color: var(--accent); color: var(--accent); }
   .badge.retire { text-decoration: line-through; }
@@ -87,6 +96,7 @@
 <body>
 <header>
   <div class="wrap">
+    <a class="famille" href="https://j-dubreuil.github.io/?c=citoyennete">Citoyenneté</a>
     <div class="kicker">Élection présidentielle · avril 2027</div>
     <h1>Que proposent les candidats ?</h1>
     <p class="sub">Comparez les propositions et déclarations des candidats, thème par thème. Chaque élément renvoie à sa source et à sa date. Mise à jour plusieurs fois par jour.</p>
@@ -99,7 +109,7 @@
   </div>
 </header>
 <div class="wrap">
-  <div class="notice" id="notice">Contenu collecté automatiquement dans les flux d'actualité de médias reconnus, puis trié et résumé par une intelligence artificielle. Des erreurs restent possibles : vérifiez toujours la source citée avant de vous forger une opinion.</div>
+  <aside class="notice" id="notice" aria-label="Avertissement">Contenu collecté automatiquement dans les flux d'actualité de médias reconnus, puis trié et résumé par une intelligence artificielle. Des erreurs restent possibles : vérifiez toujours la source citée avant de vous forger une opinion.</aside>
   <main id="app"><div class="loading">Chargement…</div></main>
 </div>
 <footer>
