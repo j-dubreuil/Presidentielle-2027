@@ -1,0 +1,26 @@
+-- Liste de départ (recherches web de décembre 2026). Statuts revérifiés chaque jour
+-- par la tâche automatique de découverte, qui les corrige à partir de sources de presse.
+INSERT OR IGNORE INTO candidates (id, name, party, status, status_note, website) VALUES
+ ('gabriel-attal','Gabriel Attal','Renaissance','declare',NULL,'parti-renaissance.fr'),
+ ('marine-le-pen','Marine Le Pen','Rassemblement national','declare','Candidature annoncée le 7 juillet 2026 après l''arrêt de la cour d''appel ; pourvoi en cassation en cours.','rassemblementnational.fr'),
+ ('jordan-bardella','Jordan Bardella','Rassemblement national','pressenti','Candidat de remplacement du RN si Marine Le Pen était déclarée inéligible.','rassemblementnational.fr'),
+ ('david-lisnard','David Lisnard','Nouvelle Énergie','declare',NULL,NULL),
+ ('jean-luc-melenchon','Jean-Luc Mélenchon','La France insoumise','declare',NULL,'lafranceinsoumise.fr'),
+ ('edouard-philippe','Édouard Philippe','Horizons','declare',NULL,'horizonsleparti.fr'),
+ ('bruno-retailleau','Bruno Retailleau','Les Républicains','declare',NULL,'republicains.fr'),
+ ('fabien-roussel','Fabien Roussel','Parti communiste français','declare','Désigné par une consultation interne du PCF le 6 septembre 2026.','pcf.fr'),
+ ('dominique-de-villepin','Dominique de Villepin','La France humaniste','declare',NULL,NULL),
+ ('eric-zemmour','Éric Zemmour','Reconquête','declare',NULL,'parti-reconquete.fr'),
+ ('raphael-glucksmann','Raphaël Glucksmann','Place publique','declare','Désigné le 11 octobre 2026 par la primaire « Choisir 2027 ».','place-publique.eu'),
+ ('delphine-batho','Delphine Batho','Génération écologie','declare',NULL,'generation-ecologie.fr'),
+ ('marine-tondelier','Marine Tondelier','Les Écologistes','retire','Retrait annoncé le 13 décembre 2026.','lesecologistes.fr'),
+ ('nathalie-arthaud','Nathalie Arthaud','Lutte ouvrière','declare',NULL,'lutte-ouvriere.org'),
+ ('anasse-kazib','Anasse Kazib','Révolution permanente','declare',NULL,'revolutionpermanente.fr'),
+ ('francois-asselineau','François Asselineau','Union populaire républicaine','declare',NULL,'upr.fr'),
+ ('natacha-polony','Natacha Polony','Sans étiquette','declare','Candidature annoncée sur France Inter le 14 octobre 2026.',NULL),
+ ('jean-lassalle','Jean Lassalle','Résistons !','declare',NULL,NULL),
+ ('nicolas-dupont-aignan','Nicolas Dupont-Aignan','Debout la France','pressenti',NULL,'debout-la-france.fr'),
+ ('florian-philippot','Florian Philippot','Les Patriotes','pressenti',NULL,'les-patriotes.fr'),
+ ('xavier-bertrand','Xavier Bertrand','Divers droite','pressenti',NULL,NULL),
+ ('teddy-riner','Teddy Riner','Sans étiquette','pressenti',NULL,NULL),
+ ('olivier-becht','Olivier Becht','Divers centre','pressenti',NULL,NULL);

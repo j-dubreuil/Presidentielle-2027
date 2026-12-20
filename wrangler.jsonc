@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "presidentielle-2027",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "presidentielle-2027", "database_id": "84b68a0f-bef7-4d10-9bbd-1e343c66b240", "migrations_dir": "migrations" }
+  ],
+  // IA gratuite de Cloudflare (quota inclus de 10 000 neurones par jour)
+  "ai": { "binding": "AI" },
+  "triggers": {
+    // Toutes les 30 min : lit 3 flux RSS, analyse 3 articles, rafraîchit 2 synthèses.
+    // 04:17 UTC : détection des nouvelles candidatures, retraits et changements de statut.
+    "crons": ["*/30 * * * *", "17 4 * * *"]
+  },
+  "vars": {
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    // Plafond quotidien (le quota gratuit est de 10 000) : au-delà, l'IA s'arrête jusqu'au lendemain.
+    "DAILY_NEURON_BUDGET": "9000",
+    "FEEDS_PER_TICK": "3",
+    "ARTICLES_PER_TICK": "6"
+  }
+  // Secret : ADMIN_TOKEN (pour déclencher une passe à la main et lire le journal)
+}
