@@ -1,7 +1,15 @@
 name: Mise à jour des programmes
 on:
   schedule:
+    # GitHub peut sauter un passage : les suivants le rattrapent. Sans nouveauté, rien n'est publié.
     - cron: "43 17 * * *" # après la publication quotidienne des jeux de données
+    - cron: "13 21 * * *"
+    - cron: "37 6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/programmes.yml
+      - scripts/**
   workflow_dispatch:
 permissions:
   contents: write

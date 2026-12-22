@@ -7,11 +7,11 @@ Application en ligne qui compare, thème par thème, les propositions et déclar
 ## Fonctionnement (100 % gratuit)
 
 - **Hébergement** : Cloudflare Workers et base D1, dans l'offre gratuite.
-- **Programmes** : fichiers statiques de `public/data/`, construits par `scripts/build-data.mjs` à partir de deux jeux de données sous Licence Ouverte 2.0, [Ratio 2027](https://www.data.gouv.fr/datasets/programmes-de-lelection-presidentielle-francaise-2027) puis, pour les thèmes peu couverts, [Swipe Your President](https://www.data.gouv.fr/datasets/programmes-presidentielle-2027-qui-a-publie-son-programme-quand-et-les-mesures-par-theme-swipe-your-president). Aucune IA n'intervient. Chaque jour, l'action GitHub `programmes.yml` les reconstruit et ne publie que s'ils ont changé.
+- **Programmes** : fichiers statiques de `public/data/`, construits par `scripts/build-data.mjs` à partir de deux jeux de données sous Licence Ouverte 2.0, [Ratio 2027](https://www.data.gouv.fr/datasets/programmes-de-lelection-presidentielle-francaise-2027) puis, pour les thèmes peu couverts, [Swipe Your President](https://www.data.gouv.fr/datasets/programmes-presidentielle-2027-qui-a-publie-son-programme-quand-et-les-mesures-par-theme-swipe-your-president). Aucune IA n'intervient. Trois fois par jour, et à chaque modification du script, l'action GitHub `programmes.yml` les reconstruit et ne publie que s'ils ont changé.
 - **Actualité** : flux RSS politiques de 13 médias (`MEDIA_FEEDS` dans `src/config.ts`), analysés par Llama 3.3 70B via Workers AI. Le site se plafonne à 9 000 neurones par jour (`DAILY_NEURON_BUDGET`), sous le quota gratuit de 10 000.
 
 **Tâches planifiées** (`wrangler.jsonc`) :
-- toutes les 15 min : lecture de 2 flux, puis analyse de 3 articles en attente ;
+- toutes les 12 h, à 3 h et 15 h UTC : collecte étalée sur une heure, en 12 étapes de 2 flux et 5 articles ;
 - chaque jour à 04:17 UTC : détection des nouvelles candidatures et des changements de statut.
 
 **Garde-fous sur les programmes** : un jeu de données amputé de plus de 30 % est refusé et le site garde le précédent. Les programmes de 2022 ou 2024 sont affichés à part. Pour corriger le thème d'une mesure, ajouter le début de son texte dans `scripts/theme-overrides.json`.

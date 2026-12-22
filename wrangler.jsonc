@@ -13,16 +13,17 @@
   // IA gratuite de Cloudflare (quota inclus de 10 000 neurones par jour)
   "ai": { "binding": "AI" },
   "triggers": {
-    // Toutes les 15 min : lit 2 flux RSS, analyse 3 articles.
+    // Collecte toutes les 12 h (3 h et 15 h UTC), étalée sur une heure pour rester dans les limites d'une exécution :
+    // 12 étapes de 2 flux RSS et 5 articles, soit les 13 flux et 60 articles au plus par collecte.
     // 04:17 UTC : détection des nouvelles candidatures, retraits et changements de statut.
-    "crons": ["*/15 * * * *", "17 4 * * *"]
+    "crons": ["*/5 3,15 * * *", "17 4 * * *"]
   },
   "vars": {
     "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     // Plafond quotidien (le quota gratuit est de 10 000) : au-delà, l'IA s'arrête jusqu'au lendemain.
     "DAILY_NEURON_BUDGET": "9000",
     "FEEDS_PER_TICK": "2",
-    "ARTICLES_PER_TICK": "3"
+    "ARTICLES_PER_TICK": "5"
   }
   // Secret : ADMIN_TOKEN (pour déclencher une passe à la main et lire le journal)
 }
