@@ -1,4 +1,5 @@
 import { THEMES, THEME_IDS, normalize, slugify } from "./config";
+import { about, readArticle } from "./article";
 import type { Env } from "./index";
 
 // Modèle gratuit de Workers AI (quota inclus : 10 000 neurones/jour).
@@ -101,9 +102,10 @@ const EXTRACT_SCHEMA = {
     theme: { type: "string", enum: [...THEME_IDS, "aucun"] },
     type: { type: "string", enum: ["programme", "declaration", "entretien"] },
     resume: { type: "string" },
+    preuve: { type: "string" },
     citation: { type: "string" },
   },
-  required: ["pertinent", "theme", "type", "resume", "citation"],
+  required: ["pertinent", "theme", "type", "resume", "preuve", "citation"],
 };
 
 const THEME_HINTS =
@@ -111,12 +113,23 @@ const THEME_HINTS =
 
 const EXTRACT_SYSTEM = `${RULES}
 
-On te donne un article (titre et chapô) et UN candidat.
-- pertinent = true seulement si l'article rapporte une proposition ou une prise de position de fond de CE candidat (une mesure, une idée, une opposition à une politique).
-- pertinent = false pour : sondages, stratégie de campagne, alliances, soutiens, polémiques, affaires judiciaires, simples mentions, propos d'autres personnes.
+On te donne un article (ou des extraits) et UN candidat.
+- pertinent = true seulement si l'article rapporte une proposition CONCRÈTE ou une position PRÉCISE de CE candidat sur une politique publique : on doit comprendre ce qu'il ferait, changerait ou refuserait.
+- pertinent = false pour : les formules générales (« défend l'industrie », « veut plus de sécurité », « critique le gouvernement »), les sondages, la stratégie de campagne, les alliances, les soutiens, les polémiques, les affaires judiciaires, le bilan passé, les simples mentions, les propos d'autres personnes sur lui.
+- S'il y a plusieurs propositions, choisis la principale.
 - theme : le thème de la proposition parmi : ${THEME_HINTS} ; "aucun" si non pertinent.
-- resume : une phrase complète et neutre qui commence par un verbe ("Propose de…", "Veut…", "S'oppose à…"), sans le nom du candidat.
+- resume : une phrase complète, neutre et précise (chiffres, dates et conditions compris s'ils sont donnés) qui commence par un verbe ("Propose de…", "Veut…", "S'oppose à…"), sans le nom du candidat.
+- preuve : le passage de l'article qui justifie le résumé, recopié mot pour mot (une phrase).
 - citation : des mots du candidat recopiés mot pour mot de l'article (entre guillemets dans l'article), sinon chaîne vide.`;
+
+const stems = (t: string) => new Set(normalize(t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !/^(propos|veut|souhait|defend|oppos)/.test(w)).map((w) => w.slice(0, 6)));
+/** Deux résumés disent-ils la même chose ? (part de mots communs) */
+export function sameIdea(a: string, b: string): boolean {
+  const x = stems(a), y = stems(b);
+  let n = 0;
+  for (const w of x) if (y.has(w)) n++;
+  return n >= 2 && n / Math.min(x.size, y.size) >= 0.5;
+}
 
 /** Vrai si `quote` figure dans `text` juste après un guillemet : c'est bien une citation, pas le titre. */
 function quotedIn(quote: string, text: string): boolean {
@@ -135,21 +148,27 @@ export async function processArticle(env: Env, a: Article): Promise<number> {
   )
     .bind(...ids)
     .all<{ id: string; name: string; party: string | null }>();
-  const text = `${a.title}\n${a.description ?? ""}`;
+  const teaser = `${a.title}\n${a.description ?? ""}`;
+  const paras = await readArticle(env, a.url);
 
   const stmts: D1PreparedStatement[] = [];
   let found = 0;
   for (const c of cands.slice(0, 3)) {
+    const text = `${teaser}\n${about(paras, c.name)}`.trim();
     const e = await runJson(
       env,
       EXTRACT_SYSTEM,
       `Candidat : ${c.name} (${c.party ?? "sans étiquette"})\n\nArticle (${a.source_name ?? ""}, ${a.published_on ?? "date inconnue"}) :\n${text}`,
       EXTRACT_SCHEMA,
-      300,
+      450,
     );
     const theme = str(e?.theme, 40);
     let resume = str(e?.resume, 400);
-    if (e?.pertinent !== true || !THEME_IDS.includes(theme as any) || resume.length < 15) continue;
+    if (e?.pertinent !== true || !THEME_IDS.includes(theme as any) || resume.length < 25) continue;
+    // Sans passage retrouvé mot pour mot dans l'article, on n'affiche rien.
+    if (!inText(str(e.preuve, 600), text)) continue;
+    const { results: known } = await env.DB.prepare("SELECT summary FROM statements WHERE candidate_id = ? ORDER BY id DESC LIMIT 80").bind(c.id).all<{ summary: string }>();
+    if (known.some((k) => sameIdea(k.summary, resume))) continue;
     resume = await fixAccents(env, resume);
     const quote = str(e.citation, 500).replace(/^[\s"«“'»”]+|[\s"«“'»”]+$/g, "");
     const kind = ["programme", "declaration", "entretien"].includes(str(e.type, 20)) ? str(e.type, 20) : "declaration";

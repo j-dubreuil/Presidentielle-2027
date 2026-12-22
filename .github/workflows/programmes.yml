@@ -1,0 +1,24 @@
+name: Mise à jour des programmes
+on:
+  schedule:
+    - cron: "43 17 * * *" # après la publication quotidienne des jeux de données
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-data.mjs
+      - name: Publier si les programmes ont changé
+        run: |
+          git add public/data
+          git diff --cached --quiet && { echo "Aucun changement"; exit 0; }
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Met à jour les programmes ($(date -u +%F))"
+          git push

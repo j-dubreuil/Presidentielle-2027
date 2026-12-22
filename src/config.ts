@@ -2,16 +2,16 @@
 export const THEMES = [
   { id: "economie", label: "Économie & emploi" },
   { id: "fiscalite", label: "Fiscalité & budget" },
-  { id: "pouvoir_achat", label: "Pouvoir d'achat" },
+  { id: "pouvoir_achat", label: "Pouvoir d'achat & solidarités" },
   { id: "travail_retraites", label: "Travail & retraites" },
   { id: "sante", label: "Santé" },
-  { id: "education", label: "Éducation & jeunesse" },
-  { id: "ecologie_energie", label: "Écologie & énergie" },
+  { id: "education", label: "Éducation, jeunesse & culture" },
+  { id: "ecologie_energie", label: "Écologie, énergie & agriculture" },
   { id: "securite_justice", label: "Sécurité & justice" },
   { id: "immigration", label: "Immigration" },
   { id: "institutions", label: "Institutions & démocratie" },
-  { id: "europe_international", label: "Europe & international" },
-  { id: "logement", label: "Logement & territoires" },
+  { id: "europe_international", label: "Europe, défense & international" },
+  { id: "logement", label: "Logement, transports & territoires" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

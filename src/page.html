@@ -74,7 +74,29 @@
   .stmt { border-left: 3px solid var(--accent-soft); padding: 4px 0 4px 10px; margin: 8px 0; }
   .stmt q { display: block; font-family: var(--sans); font-style: italic; margin-top: 4px; }
   .stmt .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
-  .stmt button.flag { border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
+  button.flag { border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
+
+  /* Mesures de programme */
+  .lab { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .lab + * { margin-top: 0; }
+  .news { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  ul.mes { list-style: none; margin: 0; padding: 0; }
+  ul.mes li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; }
+  ul.mes li:first-child { border-top: 0; padding-top: 2px; }
+  ul.mes .det { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  ul.mes .src { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .more > summary { cursor: pointer; color: var(--accent); font-size: 14px; padding: 6px 0; }
+  .old { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 4px 10px; margin-top: 10px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+  .tabs a { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px; text-decoration: none; color: var(--ink); background: var(--card); }
+  .tabs a.on { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
+  .rowc { display: grid; grid-template-columns: 220px 1fr; gap: 20px; border-top: 1px solid var(--line); padding: 16px 0; }
+  .rowc h3 { font-family: var(--sans); font-size: 19px; margin: 0; }
+  .rowc h3 a { color: inherit; text-decoration: none; }
+  .searchbar { display: flex; gap: 10px; flex-wrap: wrap; }
+  .searchbar input { flex: 1 1 280px; font-size: 17px; padding: 10px 12px; min-width: 0; }
+  mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
+  @media (max-width: 700px) { .tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; } .tabs a { white-space: nowrap; } nav a { padding: 8px 10px; } .rowc { grid-template-columns: 1fr; gap: 8px; } .themes-list { grid-template-columns: 1fr; } }
 
   /* Fiches candidats */
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
@@ -84,7 +106,7 @@
   .badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--muted); }
   .badge.declare, .badge.officiel { border-color: var(--accent); color: var(--accent); }
   .badge.retire { text-decoration: line-through; }
-  .themes-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .themes-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
   .tbox { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
   .tbox h4 { margin: 0 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .feed .stmt { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; }
@@ -98,18 +120,20 @@
   <div class="wrap">
     <a class="famille" href="https://j-dubreuil.github.io/?c=citoyennete">Citoyenneté</a>
     <div class="kicker">Élection présidentielle · avril 2027</div>
-    <h1>Que proposent les candidats ?</h1>
-    <p class="sub">Comparez les propositions et déclarations des candidats, thème par thème. Chaque élément renvoie à sa source et à sa date. Mise à jour plusieurs fois par jour.</p>
+    <h1>Que proposent les candidats&nbsp;?</h1>
+    <p class="sub">Les mesures des programmes et les déclarations récentes, thème par thème. Chaque ligne renvoie à sa source.</p>
     <nav id="nav">
+      <a href="#/themes" data-r="themes">Par thème</a>
       <a href="#/comparer" data-r="comparer">Comparer</a>
+      <a href="#/recherche" data-r="recherche">Rechercher</a>
       <a href="#/candidats" data-r="candidats">Candidats</a>
-      <a href="#/fil" data-r="fil">Dernières déclarations</a>
+      <a href="#/fil" data-r="fil">Actualité</a>
       <a href="#/methode" data-r="methode">Méthode et sources</a>
     </nav>
   </div>
 </header>
 <div class="wrap">
-  <aside class="notice" id="notice" aria-label="Avertissement">Contenu collecté automatiquement dans les flux d'actualité de médias reconnus, puis trié et résumé par une intelligence artificielle. Des erreurs restent possibles : vérifiez toujours la source citée avant de vous forger une opinion.</aside>
+  <aside class="notice" id="notice" aria-label="Avertissement">Les mesures viennent des programmes, via des données ouvertes. Les encadrés « Dans l'actualité » sont résumés par une intelligence artificielle : des erreurs restent possibles, vérifiez la source citée.</aside>
   <main id="app"><div class="loading">Chargement…</div></main>
 </div>
 <footer>
@@ -119,7 +143,7 @@
 <script>
 const STATUS_LABEL = { declare: "Déclaré·e", pressenti: "Pressenti·e", officiel: "Candidat·e officiel·le", retire: "Retiré·e" };
 const KIND_LABEL = { programme: "Programme", declaration: "Déclaration", entretien: "Entretien" };
-const state = { meta: null, candidates: [] };
+const state = { meta: null, candidates: [], prog: { candidates: {} }, themes: {} };
 const app = document.getElementById("app");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -143,19 +167,80 @@ function stmtHtml(s, withName) {
   </div>`;
 }
 
+// ---------- Programmes (fichiers /data) ----------
+const fold = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’]/g, "'");
+const themeData = (t) => (state.themes[t] ||= api(`/data/${t}.json`).catch((e) => { delete state.themes[t]; throw e; }));
+const prog = (id) => state.prog.candidates[id] || { n: 0, old: 0, themes: {}, sources: [] };
+const active = () => state.candidates.filter((c) => c.status !== "retire");
+const plural = (n, w) => `${n.toLocaleString("fr-FR")} ${w}${n > 1 ? "s" : ""}`;
+
+const host = (u) => { try { const h = new URL(u).hostname.replace(/^www\./, ""); return /cloudfront|amazonaws|nationbuilder|scw\.cloud/.test(h) ? "document PDF" : /^xn--|\.xn--/.test(h) ? "site du candidat" : h; } catch { return "source"; } };
+function mesHtml(id, m, hl) {
+  const src = prog(id).sources[m.s] || "source";
+  const show = hl || esc;
+  return `<li>${show(m.m)}${m.d ? `<div class="det">${show(m.d)}</div>` : ""}
+    <div class="src"><a href="${esc(safeUrl(m.u))}" target="_blank" rel="noopener nofollow" title="${esc(src)}">${esc(host(m.u))}</a>${m.h ? " · hors programme" : ""}${m.y ? " · " + m.y : ""}${m.w ? " · reformulé" : ""}
+    · <button class="flag" data-cand="${esc(id)}" data-text="${esc(m.m.slice(0, 160))}">signaler une erreur</button></div></li>`;
+}
+const listHtml = (id, list) => `<ul class="mes">${list.map((m) => mesHtml(id, m)).join("")}</ul>`;
+
+// Les longues listes ne sont affichées qu'à l'ouverture.
+const lazy = new Map();
+function moreHtml(label, id, list) {
+  const key = "k" + lazy.size;
+  lazy.set(key, () => listHtml(id, list));
+  return `<details class="more" data-lazy="${key}"><summary>${label}</summary></details>`;
+}
+document.addEventListener("toggle", (e) => {
+  const d = e.target, f = d.open && lazy.get(d.dataset?.lazy);
+  if (f) { d.insertAdjacentHTML("beforeend", f()); lazy.delete(d.dataset.lazy); }
+}, true);
+
+/** Bloc « programme » d'un candidat sur un thème. Un programme passé est toujours séparé et daté. */
+function progHtml(id, all, first) {
+  const now = all.filter((m) => !m.y), old = all.filter((m) => m.y);
+  let h = "";
+  if (now.length) {
+    h += listHtml(id, now.slice(0, first));
+    if (now.length > first) h += moreHtml(`Voir ${now.length - first > 1 ? `les ${(now.length - first).toLocaleString("fr-FR")} autres mesures` : "l'autre mesure"}`, id, now.slice(first));
+  } else h += `<span class="none">Aucune mesure publiée pour 2027 sur ce thème dans nos sources.</span>`;
+  if (old.length) h += `<div class="old">${moreHtml(`Programme de ${old[0].y} : ${plural(old.length, "mesure")}, non confirmée${old.length > 1 ? "s" : ""} pour 2027`, id, old)}</div>`;
+  return h;
+}
+
+// ---------- Vue : par thème ----------
+async function viewThemes(id) {
+  const t = state.meta.themes.find((x) => x.id === id) || state.meta.themes[0];
+  const [data, news] = await Promise.all([themeData(t.id), api(`/api/theme/${t.id}`)]);
+  const byCand = {};
+  for (const s of news) (byCand[s.candidate_id] ||= []).push(s);
+  const has = (c) => data[c.id] || byCand[c.id];
+  const rows = active().filter(has), none = active().filter((c) => !has(c));
+  app.innerHTML = `
+    <nav class="tabs" id="tabs" aria-label="Thèmes">${state.meta.themes.map((x) => `<a href="#/themes/${x.id}" class="${x.id === t.id ? "on" : ""}">${esc(x.label)}</a>`).join("")}</nav>
+    <h2>${esc(t.label)}</h2>
+    <p class="muted small">Tous les candidats, par ordre alphabétique, trois premières mesures de chacun.</p>
+    ${rows.map((c) => `<section class="rowc"><div><h3><a href="#/candidat/${c.id}">${esc(c.name)}</a></h3><div class="muted small">${esc(c.party || "Sans étiquette")}</div>
+      <div class="small"><a href="#/comparer?ids=${c.id}&theme=${t.id}">Comparer</a></div></div>
+      <div>${progHtml(c.id, data[c.id] || [], 3)}${newsHtml(byCand[c.id])}</div></section>`).join("")}
+    ${none.length ? `<p class="muted small" style="margin-top:20px"><strong>Rien de recensé sur ce thème :</strong> ${none.map((c) => `<a href="#/candidat/${c.id}">${esc(c.name)}</a>`).join(", ")}.</p>` : ""}`;
+  const tabs = document.getElementById("tabs"), on = tabs.querySelector(".on");
+  tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - 20;
+}
+const newsHtml = (list) => (list?.length ? `<div class="news"><p class="lab">Dans l'actualité</p>${list.map((s) => stmtHtml(s)).join("")}</div>` : "");
+
 // ---------- Vue : comparer ----------
 async function viewCompare(params) {
   const ids = (params.get("ids") || "").split(",").filter((id) => cand(id)).slice(0, 4);
-  const theme = params.get("theme") || "";
-  const active = state.candidates.filter((c) => c.status !== "retire");
+  const theme = state.meta.themes.some((t) => t.id === params.get("theme")) ? params.get("theme") : "";
   app.innerHTML = `
     <h2>Comparer jusqu'à 4 candidats</h2>
     <div class="controls">
       <label>Thème <select id="theme"><option value="">Tous les thèmes</option>${state.meta.themes.map((t) => `<option value="${t.id}" ${t.id === theme ? "selected" : ""}>${esc(t.label)}</option>`).join("")}</select></label>
-      <span class="muted small">Candidats classés par ordre alphabétique.</span>
+      <span class="muted small">Le nombre indique les mesures recensées pour 2027.</span>
     </div>
-    <div class="picker">${active.map((c) => `<button class="chip" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${esc(c.name)}<span class="st">${esc(STATUS_LABEL[c.status] || "")}</span></button>`).join("")}</div>
-    <div id="grid">${ids.length ? '<div class="loading">Chargement…</div>' : '<p class="muted">Sélectionnez des candidats ci-dessus pour afficher leurs positions côte à côte.</p>'}</div>`;
+    <div class="picker">${active().map((c) => `<button class="chip" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${esc(c.name)}<span class="st">${prog(c.id).n}</span></button>`).join("")}</div>
+    <div id="grid">${ids.length ? '<div class="loading">Chargement…</div>' : '<p class="muted">Sélectionnez des candidats ci-dessus pour afficher leurs mesures côte à côte.</p>'}</div>`;
 
   const go = (newIds, newTheme) => {
     const q = new URLSearchParams();
@@ -172,22 +257,57 @@ async function viewCompare(params) {
   app.querySelector("#theme").addEventListener("change", (e) => go(ids, e.target.value));
   if (!ids.length) return;
 
-  const data = await api(`/api/compare?ids=${ids.join(",")}${theme ? "&theme=" + theme : ""}`);
   const themes = theme ? state.meta.themes.filter((t) => t.id === theme) : state.meta.themes;
-  const pos = new Map(data.positions.map((p) => [p.candidate_id + "|" + p.theme, p]));
+  const [data, ...progs] = await Promise.all([
+    api(`/api/compare?ids=${ids.join(",")}${theme ? "&theme=" + theme : ""}`),
+    ...themes.map((t) => themeData(t.id)),
+  ]);
   const st = {};
   for (const s of data.statements) (st[s.candidate_id + "|" + s.theme] ||= []).push(s);
 
-  document.getElementById("grid").innerHTML = `<div class="grid-scroll"><table class="cmp">
+  const grid = document.getElementById("grid");
+  if (!grid) return;
+  grid.innerHTML = `<div class="grid-scroll"><table class="cmp">
     <thead><tr><th class="theme">Thème</th>${ids.map((id) => `<th><a href="#/candidat/${id}" style="color:inherit;text-decoration:none">${esc(cand(id).name)}</a><span class="party">${esc(cand(id).party || "")}</span></th>`).join("")}</tr></thead>
-    <tbody>${themes.map((t) => `<tr><th class="theme">${esc(t.label)}</th>${ids.map((id) => {
-      const list = st[id + "|" + t.id] || [];
-      if (!list.length) return `<td><span class="none">Aucune déclaration sourcée pour l'instant.</span></td>`;
-      return `<td>${list.map((s) => stmtHtml(s)).join("")}</td>`;
-    }).join("")}</tr>`).join("")}</tbody></table></div>`;
+    <tbody>${themes.map((t, i) => `<tr><th class="theme">${esc(t.label)}</th>${ids.map((id) =>
+      `<td>${progHtml(id, progs[i][id] || [], theme ? 8 : 4)}${newsHtml(st[id + "|" + t.id])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+// ---------- Vue : recherche ----------
+async function viewSearch(params) {
+  const q = params.get("q") || "";
+  app.innerHTML = `<h2>Rechercher dans les programmes</h2>
+    <form class="searchbar" id="sf"><input type="search" name="q" value="${esc(q)}" placeholder="nucléaire, retraite, déserts médicaux…" aria-label="Mots à rechercher" autocomplete="off"><button class="chip" type="submit">Rechercher</button></form>
+    <p class="small muted">Exemples : ${["nucléaire", "SMIC", "proportionnelle", "déserts médicaux", "TVA"].map((x) => `<a href="#/recherche?q=${encodeURIComponent(x)}">${x}</a>`).join(" · ")}</p>
+    <div id="res">${q ? '<div class="loading">Recherche…</div>' : ""}</div>`;
+  document.getElementById("sf").addEventListener("submit", (e) => {
+    e.preventDefault();
+    location.hash = "#/recherche?q=" + encodeURIComponent(new FormData(e.target).get("q").trim());
+  });
+  const terms = fold(q).split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+  if (!terms.length) return;
+  const all = await Promise.all(state.meta.themes.map((t) => themeData(t.id)));
+  // Début de mot, pluriel toléré : « retraites » trouve « retraite ».
+  const res = terms.map((w) => new RegExp("(^|[^a-z0-9])" + (w.length > 4 ? w.replace(/[sx]$/, "") : w)));
+  const found = {};
+  let n = 0;
+  all.forEach((d) => { for (const id in d) for (const m of d[id]) {
+    const text = fold(m.m + " " + (m.d || ""));
+    if (cand(id) && cand(id).status !== "retire" && res.every((r) => r.test(text))) { (found[id] ||= []).push(m); n++; }
+  } });
+  const out = document.getElementById("res");
+  if (!out) return;
+  const ids = active().filter((c) => found[c.id]);
+  out.innerHTML = n ? `<p>${plural(n, "mesure")} chez ${plural(ids.length, "candidat")}.</p>${ids.map((c) => `<section class="rowc"><div><h3><a href="#/candidat/${c.id}">${esc(c.name)}</a></h3><div class="muted small">${esc(c.party || "Sans étiquette")}</div></div>
+    <div>${progHtml(c.id, found[c.id], 4)}</div></section>`).join("")}` : `<p class="muted">Aucune mesure ne contient ces mots. Essayez un terme plus court ou un synonyme.</p>`;
 }
 
 // ---------- Vue : candidats ----------
+function progState(id) {
+  const p = prog(id);
+  if (p.n) return `${plural(p.n, "mesure")} · ${Object.keys(p.themes).length}/${state.meta.themes.length} thèmes`;
+  return p.old ? `Rien pour 2027, programme ${p.year} disponible` : "Aucun programme recensé";
+}
 function viewCandidates() {
   const groups = ["officiel", "declare", "pressenti", "retire"];
   const titles = { officiel: "Candidats officiels", declare: "Candidatures déclarées", pressenti: "Candidatures pressenties", retire: "Retraits" };
@@ -198,31 +318,30 @@ function viewCandidates() {
       <a class="card" href="#/candidat/${c.id}">
         <h3>${esc(c.name)}</h3>
         <div class="muted small">${esc(c.party || "Sans étiquette")}</div>
-        <div style="margin-top:8px"><span class="badge ${c.status}">${esc(STATUS_LABEL[c.status])}</span>
-        <span class="muted small"> · ${c.n_themes}/${state.meta.themes.length} thèmes · ${c.n_statements} source${c.n_statements > 1 ? "s" : ""}</span></div>
+        <div class="small" style="margin-top:8px">${progState(c.id)}</div>
       </a>`).join("")}</div>`;
   }).join("");
 }
 
 // ---------- Vue : fiche candidat ----------
 async function viewCandidate(id) {
-  const d = await api("/api/candidate/" + encodeURIComponent(id));
-  const c = d.candidate;
-  const pos = new Map(d.positions.map((p) => [p.theme, p]));
+  const [d, ...progs] = await Promise.all([api("/api/candidate/" + encodeURIComponent(id)), ...state.meta.themes.map((t) => themeData(t.id))]);
+  const c = d.candidate, p = prog(c.id);
   const byTheme = {};
   for (const s of d.statements) (byTheme[s.theme] ||= []).push(s);
+  const srcLink = c.status_source_url ? ` (<a href="${esc(safeUrl(c.status_source_url))}" target="_blank" rel="noopener nofollow">source</a>)` : "";
   app.innerHTML = `
     <p><a href="#/candidats">← Tous les candidats</a></p>
     <h2 style="font-size:32px;margin-bottom:4px">${esc(c.name)}</h2>
     <div class="muted">${esc(c.party || "Sans étiquette")} · <span class="badge ${c.status}">${esc(STATUS_LABEL[c.status])}</span>
-      ${c.status_note ? ` · ${esc(c.status_note)}` : ""}${c.status_source_url ? ` (<a href="${esc(safeUrl(c.status_source_url))}" target="_blank" rel="noopener nofollow">source</a>)` : ""}</div>
-    <p class="small muted">${c.last_checked ? "Dernière vérification : " + esc(fmtDate(c.last_checked)) : "Pas encore vérifié automatiquement."}
-      · <a href="#/comparer?ids=${c.id}">Comparer avec d'autres candidats</a></p>
-    <div class="themes-list">${state.meta.themes.map((t) => {
+      ${c.announced_on && c.status !== "retire" && !/annonc/i.test(c.status_note || "") ? ` · candidature annoncée le ${esc(fmtDate(c.announced_on))}` : ""}${srcLink}</div>
+    ${c.status_note ? `<p class="small muted">${esc(c.status_note)}</p>` : ""}
+    <p>${progState(c.id)} · <a href="#/comparer?ids=${c.id}">Comparer avec d'autres candidats</a></p>
+    ${p.sources.length ? `<details class="src"><summary>Documents utilisés (${p.sources.length})</summary><ul>${p.sources.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></details>` : ""}
+    <div class="themes-list" style="margin-top:14px">${state.meta.themes.map((t, i) => {
       const list = byTheme[t.id] || [];
-      return `<div class="tbox"><h4>${esc(t.label)}</h4>
-        ${list.length ? list.slice(0, 3).map((s) => stmtHtml(s)).join("") : `<span class="none">Aucune déclaration sourcée pour l'instant.</span>`}
-        ${list.length > 3 ? `<details class="src"><summary>${list.length - 3} déclaration${list.length > 4 ? "s" : ""} plus ancienne${list.length > 4 ? "s" : ""}</summary>${list.slice(3).map((s) => stmtHtml(s)).join("")}</details>` : ""}
+      return `<div class="tbox"><h4>${esc(t.label)}</h4>${progHtml(c.id, progs[i][c.id] || [], 5)}${newsHtml(list.slice(0, 3))}
+        ${list.length > 3 ? `<details class="src"><summary>${plural(list.length - 3, "déclaration")} plus ancienne${list.length > 4 ? "s" : ""}</summary>${list.slice(3).map((s) => stmtHtml(s)).join("")}</details>` : ""}
       </div>`;
     }).join("")}</div>`;
 }
@@ -230,35 +349,43 @@ async function viewCandidate(id) {
 // ---------- Vue : fil ----------
 async function viewFeed() {
   const list = await api("/api/latest?limit=60");
-  app.innerHTML = `<h2>Dernières déclarations collectées</h2>
-    ${list.length ? `<div class="feed">${list.map((s) => stmtHtml(s, true)).join("")}</div>` : `<p class="muted">Aucune déclaration collectée pour l'instant. La première collecte automatique est en cours.</p>`}`;
+  app.innerHTML = `<h2>Dernières déclarations</h2>
+    <p class="muted small">Propositions et prises de position repérées dans la presse, résumées par une IA. Vérifiez la source avant de vous y fier.</p>
+    ${list.length ? `<div class="feed">${list.map((s) => stmtHtml(s, true)).join("")}</div>` : `<p class="muted">Aucune déclaration collectée pour l'instant.</p>`}`;
 }
 
 // ---------- Vue : méthode ----------
 function viewMethod() {
   app.innerHTML = `<div class="method">
     <h2>Comment ce comparateur fonctionne</h2>
-    <p><strong>Collecte continue.</strong> Toutes les 30 minutes, le site lit les flux RSS publics des rubriques politiques d'une quinzaine de médias, ainsi qu'une recherche Google Actualités par candidat. Il garde les articles qui nomment un candidat suivi. Une fois par jour, il repère aussi les nouvelles candidatures, les retraits et, au printemps 2027, la liste officielle du Conseil constitutionnel.</p>
-    <p><strong>Sources limitées.</strong> Seuls les articles d'institutions publiques, de l'AFP, de l'audiovisuel public et de la presse nationale et régionale de lignes éditoriales variées sont retenus. Les autres sites sont écartés.</p>
-    <p><strong>Analyse.</strong> Pour chaque article, un modèle d'IA lit le titre et le chapô, et décide si le candidat y formule une proposition ou une prise de position de fond (les sondages, alliances et polémiques sont écartés). Il la résume et la range dans un thème. Une citation n'est affichée que si elle figure mot pour mot dans le texte de l'article. Le comparateur affiche, pour chaque thème, les trois déclarations les plus récentes ; l'historique complet est sur la fiche du candidat.</p>
-    <p><strong>Neutralité.</strong> Même grille de ${state.meta.themes.length} thèmes pour tous, ordre alphabétique, aucune couleur de parti, résumés sans adjectif évaluatif. Les citations sont reproduites mot pour mot ; à défaut, le champ reste vide.</p>
-    <p><strong>Limites.</strong> Les résumés sont rédigés par un modèle d'IA open source (Llama 3.3, de Meta, hébergé par Cloudflare), sans relecture humaine préalable, à partir du titre et du chapô des articles et non de leur texte intégral. Ils peuvent contenir des erreurs ou des approximations. Utilisez le lien « signaler une erreur » sous chaque élément.</p>
+    <p><strong>Programmes.</strong> Les mesures viennent de deux jeux de données citoyens, indépendants des partis, publiés sous Licence Ouverte 2.0 :
+      <a href="https://www.data.gouv.fr/datasets/programmes-de-lelection-presidentielle-francaise-2027" target="_blank" rel="noopener">Ratio 2027</a>, puis
+      <a href="https://www.data.gouv.fr/datasets/programmes-presidentielle-2027-qui-a-publie-son-programme-quand-et-les-mesures-par-theme-swipe-your-president" target="_blank" rel="noopener">Swipe Your President</a>
+      quand le premier compte moins de 5 mesures pour un candidat sur un thème. Données du ${esc(fmtDate(state.prog.generated))}, vérifiées chaque jour. Chaque mesure renvoie au document du candidat ou, à défaut, à l'article qui la rapporte. Les textes de Ratio reprennent ceux des programmes ; ceux de Swipe portent la mention « reformulé ». Aucune IA de ce site ne les réécrit.</p>
+    <p><strong>Programmes passés.</strong> Quand un candidat n'a pas publié de programme complet pour 2027, ses mesures de 2022 ou 2024 sont accessibles à part, avec leur année. Elles ne sont pas comptées comme des propositions pour 2027.</p>
+    <p><strong>Thèmes.</strong> Même grille de ${state.meta.themes.length} thèmes pour tous. Le classement vient des jeux de données et s'ajuste par mots-clés, avec quelques corrections manuelles : une mesure peut se trouver dans un thème voisin. La recherche couvre tous les thèmes.</p>
+    <p><strong>Ordre.</strong> Candidats par ordre alphabétique. Mesures dans l'ordre des sources, celles que le programme signale comme « clés » en premier. Un grand nombre de mesures reflète la longueur du document, pas sa qualité.</p>
+    <p><strong>Actualité.</strong> Toutes les 15 minutes, le site lit les flux RSS politiques de 13 médias. Pour un article qui nomme un candidat, une IA open source (Llama 3.3, de Meta, hébergée par Cloudflare) cherche une proposition concrète, la résume et la classe. L'article est lu en entier si l'éditeur ne s'y oppose pas et s'il n'est pas payant, sinon l'IA n'a que le titre et le chapô. Un résumé n'est gardé que si le passage qui le justifie se retrouve mot pour mot dans l'article. Il n'y a pas de relecture humaine : des erreurs restent possibles.</p>
+    <p><strong>Candidatures.</strong> Les annonces sont datées et renvoient à la presse. Les fiches de <a href="https://republique2027.fr" target="_blank" rel="noopener">republique2027.fr</a> ont aidé à les repérer.</p>
     <p><strong>Statuts.</strong> <em>Déclaré</em> : a annoncé sa candidature. <em>Pressenti</em> : candidature évoquée par plusieurs médias. <em>Officiel</em> : figure sur la liste du Conseil constitutionnel. <em>Retiré</em> : a renoncé.</p>
   </div>`;
 }
 
 // ---------- Routeur ----------
 async function route() {
-  const [path, qs] = (location.hash.slice(1) || "/comparer").split("?");
+  const [path, qs] = (location.hash.slice(1) || "/themes").split("?");
   const params = new URLSearchParams(qs || "");
   const parts = path.split("/").filter(Boolean);
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === (parts[0] === "candidat" ? "candidats" : parts[0])));
+  lazy.clear();
   try {
-    if (parts[0] === "candidats") viewCandidates();
+    if (parts[0] === "comparer") await viewCompare(params);
+    else if (parts[0] === "recherche") await viewSearch(params);
+    else if (parts[0] === "candidats") viewCandidates();
     else if (parts[0] === "candidat") await viewCandidate(parts[1]);
     else if (parts[0] === "fil") await viewFeed();
     else if (parts[0] === "methode") viewMethod();
-    else await viewCompare(params);
+    else await viewThemes(parts[1]);
   } catch (e) {
     app.innerHTML = `<p class="muted">Impossible de charger les données (${esc(e)}).</p>`;
   }
@@ -269,15 +396,15 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   const message = prompt("Décrivez l'erreur (citation inexacte, mauvaise attribution, information dépassée…) :");
   if (!message) return;
-  const r = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ statement_id: b.dataset.flag, candidate_id: b.dataset.cand, message }) });
+  const r = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ statement_id: b.dataset.flag, candidate_id: b.dataset.cand, message: b.dataset.text ? `[Mesure : ${b.dataset.text}] ${message}` : message }) });
   alert(r.ok ? "Merci, votre signalement a été enregistré." : "Le signalement n'a pas pu être enregistré.");
 });
 
 (async () => {
-  [state.meta, state.candidates] = await Promise.all([api("/api/meta"), api("/api/candidates")]);
+  [state.meta, state.candidates, state.prog] = await Promise.all([api("/api/meta"), api("/api/candidates"), api("/data/index.json")]);
   state.candidates.sort((a, b) => a.name.localeCompare(b.name, "fr", { sensitivity: "base" }));
-  const last = state.meta.counts.last_statement;
-  document.getElementById("foot").innerHTML = `${state.meta.counts.candidates} personnalités suivies · ${state.meta.counts.statements} déclarations sourcées${last ? " · dernier ajout le " + esc(fmtDate(last)) : ""}. Comparateur indépendant, sans lien avec un candidat ou un parti.`;
+  const total = Object.values(state.prog.candidates).reduce((n, c) => n + c.n, 0);
+  document.getElementById("foot").textContent = `${active().length} candidats suivis · ${total.toLocaleString("fr-FR")} mesures pour 2027 au ${fmtDate(state.prog.generated)} · ${plural(state.meta.counts.statements, "déclaration")} dans l'actualité. Comparateur indépendant, sans lien avec un candidat ou un parti.`;
   window.addEventListener("hashchange", route);
   route();
 })();

@@ -53,11 +53,12 @@ async function tick(env: Env) {
     let found = 0, done = 0;
     for (const a of results) {
       if ((await budgetLeft(env)) < 100) return `quota IA du jour atteint après ${done} article(s)`;
+      // Marqué « en échec » d'avance : si l'exécution est coupée, l'article ne bloque pas la file.
+      await env.DB.prepare("UPDATE articles SET processed = 2 WHERE id = ?").bind(a.id).run();
       try {
         found += await processArticle(env, a);
       } catch (e) {
-        // Article illisible pour le modèle : on le marque traité pour ne pas boucler dessus.
-        await env.DB.prepare("UPDATE articles SET processed = 2 WHERE id = ?").bind(a.id).run();
+        console.error("article", a.id, String(e));
       }
       done++;
     }
@@ -95,8 +96,7 @@ export default {
     if (path === "/api/candidates") {
       const { results } = await env.DB.prepare(
         `SELECT c.id, c.name, c.party, c.status, c.status_note, c.status_source_url, c.announced_on, c.last_checked,
-                (SELECT COUNT(*) FROM statements s WHERE s.candidate_id = c.id) AS n_statements,
-                (SELECT COUNT(DISTINCT theme) FROM statements s WHERE s.candidate_id = c.id) AS n_themes
+                (SELECT COUNT(*) FROM statements s WHERE s.candidate_id = c.id) AS n_statements
          FROM candidates c ORDER BY c.name COLLATE NOCASE`,
       ).all();
       return json(results);
@@ -140,6 +140,17 @@ export default {
       return json({ positions: positions.results, statements: statements.results });
     }
 
+    const th = path.match(/^\/api\/theme\/([a-z_]+)$/);
+    if (th) {
+      const { results } = await env.DB.prepare(
+        `SELECT * FROM (
+           SELECT s.*, ROW_NUMBER() OVER (PARTITION BY candidate_id ORDER BY COALESCE(published_on, created_at) DESC) AS rn
+           FROM statements s WHERE theme = ?
+         ) WHERE rn <= 2`,
+      ).bind(th[1]).all();
+      return json(results);
+    }
+
     if (path === "/api/latest") {
       const limit = Math.min(Number(url.searchParams.get("limit") || 40), 100);
       const { results } = await env.DB.prepare(
@@ -176,8 +187,9 @@ export default {
       }
       if (path === "/admin/feeds") {
         const { results } = await env.DB.prepare("SELECT * FROM feed_state ORDER BY url").all();
+        const hosts = await env.DB.prepare("SELECT host, allowed, reason, checked_at FROM host_access ORDER BY host").all();
         const usage = await env.DB.prepare("SELECT * FROM ai_usage ORDER BY day DESC LIMIT 14").all();
-        return json({ feeds: results, ai_usage: usage.results }, 200, 0);
+        return json({ feeds: results, full_text: hosts.results, ai_usage: usage.results }, 200, 0);
       }
       if (path === "/admin/reports") {
         const { results } = await env.DB.prepare("SELECT * FROM reports ORDER BY id DESC LIMIT 200").all();
